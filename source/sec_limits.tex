@@ -1,0 +1,128 @@
+\section{The limit of the method}\label{sec:limits}
+
+Optimizing $q$ tells us how well the run rule performs. We now allow an arbitrary status-based
+credit rule and show that no such rule can give a smaller certificate ratio.
+
+\begin{theorem}[the limit]\label{thm:limit}
+Let $(\lambda,\theta,\nu,\mu)$ be a per-height certificate for a status-based credit rule. Then $\nu>2\mu>0$, and
+$\lambda/\theta\ge K(q)$, where $q$ is the root in $(0,1)$ of $q+1/q=\nu/\mu$. In particular every certificate has
+ratio at least $3+2\sqrt2$, with equality only if $\nu/\mu=2\sqrt2$. For every $q\in(0,1)$, the run rule with
+parameter~$q$ has a certificate with $\nu/\mu=q+1/q$ and ratio $K(q)$, by \cref{lem:runcert}, so that the bound is
+attained.
+\end{theorem}
+
+For $t>2$ the roots of $q+1/q=t$ are positive with product~$1$, so exactly one lies in~$(0,1)$.
+The proof uses a weighted sum of the certificate inequalities to eliminate the rates.
+
+\begin{lemma}[averaging]\label{lem:average}
+Let $r$ be a status-based credit rule, let $X$ be a status row of length~$n$, and put $r(X,i)=0$ for
+$i\notin\{1,\dots,n\}$. Let $\lambda,\theta,\nu\ge0$, let
+$\mu_d\ge0$ for $d$ in a finite set~$\Delta$ of nonzero integers, and suppose that
+\begin{equation}\label{eq:cert-general}
+  \nu\,r(X,k)-\sum_{d\in\Delta}\mu_d\,r(X,k+d)\le\lambda\,\iv{X_k=\stC}-\theta\qquad(1\le k\le n).
+\end{equation}
+Let $w_1,\dots,w_n\ge0$, put $w_i=0$ for $i\notin\{1,\dots,n\}$, and let $\gamma_i=\nu w_i-\sum_{d\in\Delta}\mu_dw_{i-d}$.
+If $\gamma_i\ge0$ whenever $X_i\in\{\stC,\stS\}$ and $\gamma_i\le0$ whenever $X_i=\stQ$, then
+\[
+  \theta\sum_{i=1}^nw_i\le\lambda\sum_{i\colon X_i=\stC}w_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Multiply~\eqref{eq:cert-general} by~$w_k$ and sum over~$k$. On the left, the coefficient of $r(X,i)$ is~$\gamma_i$, so
+the left side is $\sum_i\gamma_i\,r(X,i)$, and every term is at least~$0$ by the signs of~$r$ and of~$\gamma$. The
+right side is $\lambda\sum_{i\colon X_i=\stC}w_i-\theta\sum_iw_i$.
+\end{proof}
+
+For a certificate, $\theta>0$, so we may divide the conclusion of \cref{lem:average} by~$\theta$. Our tests use rows with one covered position. If we give that position weight one and meet
+the sign conditions of \cref{lem:average}, the total weight is a lower bound on $\lambda/\theta$.
+If we can give it weight zero while keeping the total weight positive, we rule out the proposed
+coefficients altogether. The same tests will also handle the following two variants.
+
+\begin{proposition}[other neighbor terms]\label{prop:variants}
+Replace the neighbor term $\mu\bigl(r(X,k-1)+r(X,k+1)\bigr)$ of~\eqref{eq:cert} by one of the following, and keep the
+rest of \cref{def:certificate}, with $r(X,i)=0$ for every $i\notin\{1,\dots,n\}$.
+\begin{enumerate}[label=(\alph*)]
+\item The term $\mu_L\,r(X,k-1)+\mu_R\,r(X,k+1)$, with $\mu_L,\mu_R\ge0$. Then $\nu>2\sqrt{\mu_L\mu_R}>0$ and
+  $\lambda/\theta\ge K(q)\ge3+2\sqrt2$, where $q$ is the root in~$(0,1)$ of $q+1/q=\nu/\sqrt{\mu_L\mu_R}$.
+\item The term $\sum_{d=1}^{D}\mu_d\bigl(r(X,k-d)+r(X,k+d)\bigr)$, for an integer $D\ge1$ and $\mu_1,\dots,\mu_D\ge0$.
+  Then $\lambda/\theta\ge3+2\sqrt2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:limit} and \cref{prop:variants}(b)]
+We give a common proof, taking $D=1$ and $\mu_1=\mu$ for \cref{thm:limit}. Write
+$\tau=\sum_{d=1}^D\mu_d$. Applying the inequality at the~\stS\ of $\stS\stC$ gives $\mu_1>0$,
+since otherwise $\nu r(X,1)\le-\theta<0$, although $\nu\ge0$ and $r(X,1)\ge0$. The coefficients in \cref{lem:average} are
+$\gamma_i=\nu w_i-\sum_{d=1}^D\mu_d(w_{i-d}+w_{i+d})$.
+
+\paragraph{A necessary inequality.} We claim $\nu\ge2\tau$. Otherwise choose an integer $M>D$ with
+$(2\tau-\nu)(M-D)\ge2\sum_{d=1}^D d\mu_d$. Use the row $\stS\stC\stS\stQ^{2M+2D+1}$.
+Give the first three letters weight zero and index the quiet block by $-M-D\le x\le M+D$,
+with weights $w(x)=\max(0,M-|x|)$. The first three coefficients vanish. A quiet position
+of weight zero has $\gamma\le0$. At a positive weight, $|x-d|+|x+d|=2\max(|x|,d)$ gives
+\[
+  \gamma(x)\le(\nu-2\tau)w(x)+2\sum_{d=1}^D\mu_d\max(0,d-|x|).
+\]
+For $D\le |x|<M$ the sum vanishes, so $\gamma(x)<0$. For $|x|<D$ we have $w(x)>M-D$, so again $\gamma(x)\le0$.
+Now \cref{lem:average} gives a contradiction, since the total weight is positive and the covered weight is~zero.
+
+\paragraph{Choosing the parameter.} For $N\ge1$ take $Y_N=\stQ^N\stS\stC\stS\stQ^N$, indexed by
+$-N-1\le j\le N+1$ with its~\stC\ at zero. If $\nu=2\tau$ and $\mu_d=0$ for $2\le d\le D$, put $w_j=N+2-|j|$. Within the row, $\gamma_j=0$ for $j\ne0$ and $\gamma_0=2\mu_1>0$.
+By \cref{lem:average}, $\lambda/\theta\ge\sum_jw_j/w_0=N+2$ for arbitrarily large $N$, which is impossible.
+
+In every remaining case there is $q\in(0,1)$ with
+\[
+  \eta(q):=\sum_{d=1}^D\mu_d(q^{d-2}+q^d)=\nu.
+\]
+Indeed, $\eta(0^+)=\infty$ since $\mu_1>0$, and $\eta(1)=2\tau\le\nu$. In case of equality, some $\mu_d$ with $d\ge2$ is positive, so
+$\eta'(1)=2\sum_d(d-1)\mu_d>0$, so $\eta(q)<\nu$ just to the left of~$1$. Continuity on $(0,1]$ gives the required root.
+
+\paragraph{A weighted row.} We give the supported positions the largest weight and let the weights
+decay geometrically into the quiet runs. We subtract a constant on each run so that the weights
+reach zero at the ends of the finite row. Let $A=(q+1/q)/2$, so $A\ge1$ and $Aq=(1+q^2)/2\le1$. On $Y_N$ put
+\[
+   w_0=1,\qquad w_{\pm1}=A,\qquad w_{\pm j}=A(q^{j-1}-q^N)\quad(2\le j\le N+1).
+\]
+At zero, $\sum_d\mu_d(w_{-d}+w_d)\le2A\sum_d\mu_d q^{d-1}=\nu$, so $\gamma_0\ge0$.
+At $\pm1$ the weight is maximal, so $\gamma_{\pm1}\ge(\nu-2\tau)A\ge0$.
+
+For the quiet positions, set $v_0=1$ and $v_i=Aq^{|i|-1}$ for $i\ne0$. Then
+$w_i\ge v_i-Aq^N$ even outside the row, with equality at every quiet position.
+For $j\ge2$ and $d\ge1$,
+\[
+  v_{j-d}+v_{j+d}\ge(q^{d-2}+q^d)v_j.
+\]
+Indeed, $v_{j+d}=q^d v_j$ and $v_{j-d}\ge Aq^{j+d-3}$ by $|j-d|\le j+d-2$ when $j\ne d$,
+and by $1\ge Aq$ when $j=d$. Thus at every positive quiet index~$j$,
+\[
+  \sum_d\mu_d(w_{j-d}+w_{j+d})\ge\nu v_j-2\tau Aq^N\ge\nu w_j.
+\]
+By symmetry $\gamma_j\le0$ at all quiet positions. Applying \cref{lem:average} gives
+\begin{equation}\label{eq:sumw}
+  \frac{\lambda}{\theta}\ge\sum_j w_j
+  =1+2A\left(\sum_{i=0}^Nq^i-Nq^N\right)
+  \ \xrightarrow{N\to\infty}\ 1+\frac{2A}{1-q}=K(q).
+\end{equation}
+Here $Nq^N\to0$ since $0<q<1$. By~\eqref{eq:K}, $K(q)\ge3+2\sqrt2$, proving (b). For $D=1$ we have shown
+$\nu>2\mu>0$ and $q+1/q=\nu/\mu$. Equality $\lambda/\theta=3+2\sqrt2$ requires $K(q)=3+2\sqrt2$, hence $q=\sqrt2-1$ by~\eqref{eq:K}
+and $\nu/\mu=2\sqrt2$. The run rule attains $K(q)$ by \cref{lem:runcert}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:variants}(a)]
+The rows $\stS\stC$ and $\stC\stS$ force $\mu_R,\mu_L>0$, respectively.
+Put $\tilde\mu=\sqrt{\mu_L\mu_R}$ and $\rho=\sqrt{\mu_R/\mu_L}$.
+Use each test above for $D=1$ with $\tilde\mu$ in place of~$\mu$, indexing the covered position by zero.
+Replace its weights $\tilde w_i$ by $w_i=\rho^i\tilde w_i$. Then
+\[
+  \gamma_i=\nu w_i-\mu_Lw_{i+1}-\mu_Rw_{i-1}
+  =\rho^i\bigl(\nu\tilde w_i-\tilde\mu(\tilde w_{i+1}+\tilde w_{i-1})\bigr).
+\]
+The signs are unchanged. The test on the long quiet block still has zero covered weight. On $Y_N$ the covered
+weight is unchanged and the total weight cannot decrease, by symmetry and $\rho^j+\rho^{-j}\ge2$.
+Thus the same contradictions and lower bound hold with $\tilde\mu$ in place of~$\mu$.
+\end{proof}
+
+In the termwise comparison of \cref{lem:height}, a death can move a surviving column closer.
+With nonincreasing distance weights, this cannot increase the potential. The lower bound in \cref{prop:variants}(b)
+requires no such monotonicity.

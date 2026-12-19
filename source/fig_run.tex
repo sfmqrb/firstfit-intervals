@@ -1,0 +1,35 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=0.62cm,font=\small]
+  \foreach \i in {1,...,9} \fill[gray!35] (\i-0.4,0.58) rectangle (\i+0.4,1.42);
+  \foreach \h in {2,3} \foreach \i in {1,2,3,4,5,7,8,9} \fill[gray!35] (\i-0.4,\h-0.42) rectangle (\i+0.4,\h+0.42);
+  \foreach \i in {2,9} \fill[gray!35] (\i-0.4,3.58) rectangle (\i+0.4,4.42);
+  \foreach \i in {1,...,9} \foreach \h in {1,...,4} \draw[gray!70] (\i-0.4,\h-0.42) rectangle (\i+0.4,\h+0.42);
+  \foreach \h in {2,3} {
+    \foreach \i in {1,2,3,4,5,7,8,9} \node at (\i,\h) {$\stC$};
+    \node at (6,\h) {$\stS$};
+  }
+  \foreach \i/\s in {1/S,2/C,3/S,4/Q,5/Q,6/Q,7/Q,8/S,9/C} \node at (\i,4) {$\mathsf{\s}$};
+  \draw[red!75!black,thick] (5.62,3.62) -- (6.38,4.38);
+  \draw[red!75!black,thick] (5.62,4.38) -- (6.38,3.62);
+  \foreach \h in {1,...,4} \node[left] at (0.5,\h) {$h=\h$};
+  \node[left] at (0.5,5.1) {$(a,b)$};
+  \node[left] at (0.5,5.95) {$c(a,b)$};
+  \foreach \i/\p/\c in {4/{(0,3)}/{15}, 5/{(1,2)}/{21}, 6/{(2,1)}/{21}, 7/{(3,0)}/{15}} {
+    \node at (\i,5.1) {$\p$};
+    \node at (\i,5.95) {$\c/32$};
+  }
+  \draw[decorate,decoration={brace,amplitude=4pt}] (3.6,6.6) -- (7.4,6.6)
+    node[midway,above=5pt] {quiet run at height $4$};
+  \foreach \i in {1,...,9} \node at (\i,0) {$u_{\i}$};
+  \node[left] at (0.5,-0.85) {credit at $h=3$};
+  \foreach \i in {1,2,3,4,5,7,8,9} \node at (\i,-0.85) {$2$};
+  \node[text=red!75!black] at (6,-0.85) {$0$};
+  \draw[->,thick,blue!55!black] (7,-1.45) to[bend left=28]
+    node[below,font=\footnotesize] {left neighbor of $u_7$ after deletion} (5,-1.45);
+\end{tikzpicture}
+\caption{One height of the run rule at $q=1/2$. Gray cells mark coverage.
+At height~$4$, the two middle columns of the quiet run face a larger charge than the two ends.
+Column~$u_6$ cannot pay $21/32$ and dies, so $u_5$ becomes the left neighbor of~$u_7$.}
+\label{fig:run}
+\end{figure}

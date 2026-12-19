@@ -1,0 +1,115 @@
+\section{Introduction}\label{sec:intro}
+
+First-Fit colors the vertices of a graph online: it assigns each vertex, on arrival, the least positive integer
+unused by its earlier neighbors. The number of colors it uses depends on the arrival order, even for four intervals.
+Consider the intervals $I_i=[i,i+1]$ for $i=0,1,2,3$, with intersecting intervals adjacent.
+In the order $I_0,I_1,I_2,I_3$, First-Fit alternates between colors~$1$ and~$2$.
+In the order $I_0,I_3,I_1,I_2$, both end intervals receive color~$1$.
+Then $I_1$ receives color~$2$, leaving $I_2$ with a neighbor of each color and forcing color~$3$~\citep[see also][Figs.~1--2]{KST2016}.
+
+An interval graph~$G$ is the intersection graph of a finite indexed family of nonempty real intervals, with distinct vertices adjacent
+exactly when their intervals meet. Its clique number $\omega(G)$ equals the largest number of intervals
+containing a common point (see \cref{sec:prelim} and~\citep[proof of Theorem~7.1]{FG1965}).
+In a suitable order, First-Fit itself uses just $\omega(G)$ colors, the minimum possible~\citep{KST2016,YB2012}.
+The question is how much a different order can increase this number.
+Let $\chiFF(G)$ be the largest number of colors that First-Fit uses on~$G$ over all arrival orders. The \emph{performance ratio} of First-Fit on interval graphs is
+$R=\sup_G\chiFF(G)/\omega(G)$, where $G$ ranges over all nonempty interval~graphs.
+
+For nonempty graphs we use the following local description of First-Fit, which does not refer to the arrival order.
+A \emph{Grundy coloring} with $m$ colors is a proper coloring with colors $1,\dots,m$ in which
+color~$m$ occurs and every vertex of color~$i$ has a neighbor of each color $j<i$. A coloring produced by First-Fit is a Grundy coloring,
+because a vertex that receives color~$i$ has earlier neighbors of all colors $j<i$ (\cref{sec:discussion} recalls the
+converse).
+
+\begin{theorem}[main theorem]\label{thm:main}
+For every nonempty interval graph~$G$, every Grundy coloring of~$G$, and hence First-Fit in every order,
+uses at most $1+(3+2\sqrt2)\bigl(\omega(G)-1\bigr)$ colors. In particular, $R\le3+2\sqrt2<5.83$.
+\end{theorem}
+
+For each nonempty interval graph, the ratio $\chiFF(G)/\omega(G)$ is therefore strictly less than $3+2\sqrt2$,
+since $1+(3+2\sqrt2)\bigl(\omega(G)-1\bigr)<(3+2\sqrt2)\,\omega(G)$. Taking the supremum gives only the weak~inequality.
+
+\paragraph{Known bounds.}
+Kierstead proved the first linear bound, $\chiFF(G)\le 40\,\omega(G)$~\citep{Kie1988}.
+Kierstead and Qin lowered the factor to $25.72$~\citep{KQ1995}.
+Pemmaraju, Raman and Varadarajan introduced the column construction and proved $R\le10$~\citep{PRV2004}.
+Brightwell, Kierstead and Trotter (unpublished, see~\citep{PRV2011,KST2016}) and Narayanaswamy
+and Subhash Babu~\citep{NSB2008} observed that the same construction gives $R\le8$.
+In a separate note, kou1353~\citep[Theorem~1]{Kou2026} proves $R\le4+2\sqrt2$.
+
+On the lower-bound side, Witsenhausen~\citep{Wit1976} and Chrobak and \'Slusarek~\citep{CS1988}
+proved $R\ge4$. Chrobak and \'Slusarek~\citep[Sec.~5]{CS1988} also reported a bound of $4.4$ without detailing the construction.
+The lower bound rose to $4.45$ with \'Slusarek~\citep{Slu1993} and to $5$ with Kierstead, Smith and Trotter~\citep{KST2016}.
+Together with \cref{thm:main}, the bounds now give $5\le R\le3+2\sqrt2$.
+
+For closed unit intervals, the exact worst case is $2\omega-1$ colors~\citep{CS1988,EL2005}.
+Our opening example attains this bound for $\omega=2$. Krekelberg and Liu~\citep{KL2026}
+study the case where open and closed unit intervals may occur together.
+
+\subsection{The proof idea}
+
+\paragraph{Finding one point.}
+Fix an interval representation and a Grundy coloring with $m$ colors. To prove \cref{thm:main}, it suffices to find a point
+covered by intervals of at least $1+(m-1)/(3+2\sqrt2)$ distinct colors,
+since the intervals containing that point form a clique.
+We find the point by following the colors in increasing order, calling each color a \emph{height}.
+All the choices below are made in the analysis of the completed coloring.
+
+\paragraph{Keeping a column alive.}
+We use the column construction of Pemmaraju, Raman and Varadarajan~\citep{PRV2004}.
+The \emph{columns}, our candidate points, are the distinct left endpoints in a closed, bounded representation
+obtained by shrinking the given intervals (\cref{sec:prelim}).
+Initially we keep the columns covered by color~$1$.
+At each subsequent height, a remaining column is \emph{covered} if an interval of that color contains it.
+An uncovered column is \emph{supported} if either of its immediate neighbors among the remaining columns
+is covered, and \emph{quiet} otherwise. Covered and supported columns always stay.
+This alone guarantees that some column survives to height~$m$ in a Grundy coloring
+(\cref{lem:tall}, following~\citep[Lemma~4.2]{PRV2011}).
+
+\paragraph{Accounting for missing colors.}
+Each initially retained column starts with zero credit. Above height~$1$, a covered column earns one unit
+and a supported column keeps its credit. A quiet column pays its charge if it can and leaves otherwise.
+Choose a column~$e$ of largest credit among the survivors at height~$m$.
+Its potential at each height is its credit multiplied by a fixed factor of at least two, minus the credits
+of its two current neighbors, with zero for a missing neighbor.
+This potential starts at zero and ends nonnegative, since neither final neighbor has more credit than~$e$.
+We bound its increase at each covered height and guarantee a drop of at least a fixed amount
+at each uncovered height. Summing over the heights bounds the number of colors missing at~$e$.
+
+\paragraph{Why the position matters.}
+Consider the proposed changes in the potentials before any column is deleted.
+A quiet column's charge contributes negatively to its own potential and positively to its neighbors' potentials.
+A supported column already benefits from a covered neighbor's gain. If the other neighbor is quiet,
+its payment must be small enough to preserve that benefit.
+Such a neighbor is always at the end of a run of consecutive quiet columns.
+Farther inside the run, a quiet column must pay enough to offset its neighbors' payments on both sides.
+Our \emph{run rule} therefore charges less at the ends and more toward the middle.
+\Cref{sec:overview} shows why this distinction matters even for a run of four columns.
+
+\paragraph{The limit of the method.}
+The \emph{status row} lists the remaining columns from left to right, marking each as covered,
+supported or quiet. We allow the credit rule to depend on this entire row, not only on the quiet run containing a column.
+A \emph{per-height certificate} specifies the weights in the potential and bounds its proposed change
+at every position of every status row containing a covered column.
+We determine the best factor that such a certificate can give.
+
+\begin{theorem}[informal version of \cref{thm:cert-bound,thm:limit,prop:variants}]\label{thm:limit-informal}
+Initialize as in \cref{con:run}. Suppose credit changes depend only on the current status row. Covered and supported columns never lose
+credit, quiet columns never gain credit, and a column is removed exactly when it is quiet and unable to pay.
+Let $\lambda,\nu,\mu\ge0$ and $\theta>0$. Weigh a column's credit by $\nu$ and subtract $\mu$ times
+the sum of its neighbors' credits. Suppose that on every status row containing a covered column,
+the change in this potential, computed before deletions, is at most $\lambda-\theta$ at each covered
+column and at most $-\theta$ elsewhere. Then every Grundy coloring of a nonempty interval graph~$G$ uses
+at most $1+(\lambda/\theta)\bigl(\omega(G)-1\bigr)$ colors, and $\lambda/\theta\ge3+2\sqrt2$.
+The run rule attains the lower bound at $q=\sqrt2-1$. The lower bound on $\lambda/\theta$ also holds
+with unequal nonnegative left and right weights or with symmetric nonnegative weights out to any fixed distance.
+\end{theorem}
+
+The lower bound on $\lambda/\theta$ concerns the certificate, not First-Fit itself.
+It leaves open whether First-Fit can be forced above the ratio~$5$.
+
+\paragraph{Formalization.}
+The accompanying Lean~4~\citep{MU2021} development with Mathlib~\citep{Mathlib2020}
+proves the First-Fit bound, the run-rule certificate and the limits in \cref{sec:limits}.
+It also proves the existence of the point with many colors in the original interval representation.
+The source package identifies the Lean declarations for each result.

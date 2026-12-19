@@ -1,0 +1,78 @@
+\section{The column construction and the run rule}\label{sec:rule}
+
+The procedure below applies to any $0/1$ matrix with finitely many ordered columns and rows $h=1,2,\dots$.
+A column is covered at height~$h$ if its entry in row~$h$ is~$1$.
+
+\paragraph{Status rows and credit rules.} A \emph{status row} is a word $X=X_1\cdots X_n$ over
+$\{\stC,\stS,\stQ\}$ in which every~\stS\ has a~\stC\ next to it and no~\stQ\ has a~\stC\ next to it. A
+\emph{status-based credit rule} assigns to every status row~$X$ and every position $i\in\{1,\dots,n\}$ a real number
+$r(X,i)$, with $r(X,i)\ge0$ if $X_i\in\{\stC,\stS\}$ and $r(X,i)\le0$ if $X_i=\stQ$. We put $r(X,0)=r(X,n+1)=0$.
+
+\begin{construction}[the column construction]\label{con:run}
+Let $r$ be a status-based credit rule. The procedure builds sets $C_1\supseteq C_2\supseteq\cdots$ of columns and a
+\emph{credit} $\kappa_u(h)$ for every $u\in C_h$. Two distinct columns of $C_h$ are \emph{neighbors in~$C_h$} if no column
+of~$C_h$ lies strictly between them.
+\begin{enumerate}[label=(\arabic*)]
+\item The set $C_1$ consists of the columns covered at height~$1$, and $\kappa_u(1)=0$ for every $u\in C_1$.
+\item For $h\ge2$, every $u\in C_{h-1}$ has a \emph{status} at height~$h$. The status is \stC\ (\emph{covered}) if
+  $u$ is covered at height~$h$, \stS\ (\emph{supported}) if $u$ is not covered but a neighbor of~$u$ in $C_{h-1}$ is, and
+  \stQ\ (\emph{quiet}) otherwise. The statuses of the columns of~$C_{h-1}$, from left to right, form the \emph{status
+  row} $X$ of~$C_{h-1}$ at height~$h$.
+\item Let $u$ be the column at position~$i$ of~$X$. If $u$ is covered or supported, or if $u$ is quiet and
+  $\kappa_u(h-1)\ge-r(X,i)$, then $u$ stays (is put in~$C_h$) with $\kappa_u(h)=\kappa_u(h-1)+r(X,i)$. Otherwise
+  $u$ \emph{dies}.
+\end{enumerate}
+\end{construction}
+
+The updates are simultaneous. Write $u^-_h,u^+_h$ for the left and right neighbors of $u$ in~$C_h$, respectively.
+A missing neighbor has credit zero. All transitions from $C_{h-1}$ to $C_h$ have $h\ge2$.
+
+Restricting attention to rows that occur in Grundy colorings would still require us to test
+every status row containing a~\stC. Indeed, every such row occurs at height~$2$ of a Grundy coloring. For each position~$i$, take a vertex
+with interval $[i,i]$ and color~$1$, and add a second vertex with the same interval and color~$2$ exactly at
+the positions marked~\stC. The covered positions determine all other statuses. The all-quiet row $\stQ^n$
+for $n\ge1$ occurs at height~$3$ of this construction for $\stC^n$, above its last color.
+
+\paragraph{The run rule.} A \emph{quiet run} is a maximal block of consecutive letters~\stQ.
+A letter in the run has \emph{position} $(a,b)$ if $a$ letters of the run precede it and $b$ follow it.
+Fix $q\in(0,1)$
+and put
+\begin{equation}\label{eq:cost}
+  c(a,b)=\frac{q}{1-q}\bigl(1-q^{a+1}\bigr)\bigl(1-q^{b+1}\bigr)\qquad(a,b\in\mathbb Z,\ a,b\ge-1).
+\end{equation}
+The \emph{cost} $c(a,b)$ is nonnegative and symmetric in $a$ and~$b$, and it is $0$ if $a=-1$ or $b=-1$. The
+\emph{run rule} with parameter~$q$ is the status-based credit rule with $r(X,i)=1$ if $X_i=\stC$, $r(X,i)=0$ if
+$X_i=\stS$, and $r(X,i)=-c(a,b)$ if $X_i$ is a~\stQ\ at position $(a,b)$.
+
+\begin{lemma}[credits]\label{lem:credits}
+Run the procedure of \cref{con:run} with a status-based credit rule~$r$ on a $0/1$ matrix.
+\begin{enumerate}[label=(\roman*)]
+\item Every credit is at least~$0$.
+\item If a column $u\in C_{h-1}$ is not in~$C_h$, then $u$ had status~\stQ\ at height~$h$, and
+  $\kappa_u(h-1)<-r(X,i)$, where $X$ is the status row of~$C_{h-1}$ at height~$h$ and $i$ is the position of~$u$
+  in~$X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All credits start at zero. Covered and supported columns stay and lose nothing.
+A quiet column stays exactly when its proposed new credit is nonnegative.
+\end{proof}
+
+\paragraph{Certificates.} We bound the change in a column's potential as if all columns stayed.
+We require a drop of at least $\theta$ at an uncovered column and allow an increase of at most
+$\lambda-\theta$ at a covered one. In \cref{sec:overview}, these amounts were $1/2$ and $5/2$,
+giving $\lambda=3$ and $\lambda/\theta=6$.
+
+\begin{definition}[certificates]\label{def:certificate}
+A \emph{per-height certificate} for a status-based credit rule~$r$ is a quadruple $(\lambda,\theta,\nu,\mu)$ of real
+numbers, with $\theta>0$ and $\lambda,\nu,\mu\ge0$, such that for every status row~$X$ that contains a~\stC\ and every
+position~$k$ of~$X$,
+\begin{equation}\label{eq:cert}
+  \nu\,r(X,k)-\mu\bigl(r(X,k-1)+r(X,k+1)\bigr)\le\lambda\,\iv{X_k=\stC}-\theta.
+\end{equation}
+Its \emph{ratio} is $\lambda/\theta$.
+\end{definition}
+
+Testing only rows that contain a~\stC\ suffices, because only such rows occur at heights $2,\dots,m$ of a Grundy coloring, as shown in the proof of
+\cref{thm:cert-bound}.

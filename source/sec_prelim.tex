@@ -1,0 +1,25 @@
+\section{Columns and coverage}\label{sec:prelim}
+
+We need only finitely many points to witness all intersections.
+Let $G=(V,E)$ be a finite nonempty interval graph. We may therefore represent its vertices by nonempty
+closed bounded intervals $I_v$. Indeed, choose one point in each given interval and one in each
+nonempty pairwise intersection. Replace each interval by the closed hull of its own point and
+its chosen intersection points. This preserves every edge and creates none.
+Each new interval lies inside the original, so every color found at a point still covers it
+in the original representation.
+
+Fix a Grundy coloring $\sigma$ with $m$ colors. All colors $1,\dots,m$ occur, by the Grundy property
+at a vertex of color~$m$. Write $\iv{A}$ for the indicator of a statement~$A$.
+
+\paragraph{Columns.} Let $l_v$ be the left endpoint of~$I_v$. The \emph{columns} are the points of
+$P=\{l_v:v\in V\}$, ordered from left to right. They have the following property.
+\begin{itemize}[leftmargin=3.2em,topsep=3pt]
+\item[(P)] Two intervals $I_u$ and $I_v$ meet if and only if they contain a common column.
+\end{itemize}
+Indeed, if $I_u$ and $I_v$ meet, then the larger of $l_u$ and~$l_v$ lies in both. The converse is immediate. The columns play the role of the elementary intervals of Pemmaraju, Raman and
+Varadarajan~\citep[p.~35:12]{PRV2011} and of the cliques of a minimal clique cover of Narayanaswamy and Subhash
+Babu~\citep[p.~50]{NSB2008}.
+
+\paragraph{Coverage.} A column $p$ is \emph{covered at height~$h$} if $p\in I_v$ for a vertex~$v$ with
+$\sigma(v)=h$. The \emph{coverage matrix} has rows $h=1,2,\dots$ and columns $p\in P$ in order.
+Entry $(h,p)$ is $1$ if $p$ is covered at height~$h$ and $0$ otherwise. All rows above~$m$ are zero.

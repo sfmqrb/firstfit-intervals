@@ -1,0 +1,188 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Belmonte et~al.(2022)Belmonte, Kim, Lampis, Mitsou, and
+  Otachi]{BKLMO2022}
+R{\'e}my Belmonte, Eun~Jung Kim, Michael Lampis, Valia Mitsou, and Yota Otachi.
+\newblock {Grundy} distinguishes treewidth from pathwidth.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 36\penalty0
+  (3):\penalty0 1761--1787, 2022.
+\newblock \doi{10.1137/20M1385779}.
+
+\bibitem[Bonnet et~al.(2018)Bonnet, Foucaud, Kim, and Sikora]{BFKS2018}
+{\'E}douard Bonnet, Florent Foucaud, Eun~Jung Kim, and Florian Sikora.
+\newblock Complexity of {Grundy} coloring and its variants.
+\newblock \emph{Discrete Applied Mathematics}, 243:\penalty0 99--114, 2018.
+\newblock \doi{10.1016/j.dam.2017.12.022}.
+
+\bibitem[Bosek et~al.(2012)Bosek, Felsner, Kloch, Krawczyk, Matecki, and
+  Micek]{BFKKMM2012}
+Bart{\l}omiej Bosek, Stefan Felsner, Kamil Kloch, Tomasz Krawczyk, Grzegorz
+  Matecki, and Piotr Micek.
+\newblock On-line chain partitions of orders: a survey.
+\newblock \emph{Order}, 29\penalty0 (1):\penalty0 49--73, 2012.
+\newblock \doi{10.1007/s11083-011-9197-1}.
+
+\bibitem[Christen and Selkow(1979)]{CS1979}
+Claude~A. Christen and Stanley~M. Selkow.
+\newblock Some perfect coloring properties of graphs.
+\newblock \emph{Journal of Combinatorial Theory, Series B}, 27\penalty0
+  (1):\penalty0 49--59, 1979.
+\newblock \doi{10.1016/0095-8956(79)90067-4}.
+
+\bibitem[Chrobak and {\'S}lusarek(1988)]{CS1988}
+Marek Chrobak and Maciej {\'S}lusarek.
+\newblock On some packing problem related to dynamic storage allocation.
+\newblock \emph{RAIRO Informatique Th{\'e}orique et Applications}, 22\penalty0
+  (4):\penalty0 487--499, 1988.
+\newblock URL \url{https://www.numdam.org/item/ITA_1988__22_4_487_0/}.
+
+\bibitem[de~Moura and Ullrich(2021)]{MU2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean}~4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of
+  \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Dujmovi{\'c} et~al.(2012)Dujmovi{\'c}, Joret, and Wood]{DJW2012}
+Vida Dujmovi{\'c}, Gwena{\"e}l Joret, and David~R. Wood.
+\newblock An improved bound for {First-Fit} on posets without two long
+  incomparable chains.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 26\penalty0
+  (3):\penalty0 1068--1075, 2012.
+\newblock \doi{10.1137/110855806}.
+
+\bibitem[Epstein and Levy(2005)]{EL2005}
+Leah Epstein and Meital Levy.
+\newblock Online interval coloring and variants.
+\newblock In \emph{Automata, Languages and Programming ({ICALP} 2005)}, volume
+  3580 of \emph{Lecture Notes in Computer Science}, pages 602--613. Springer,
+  2005.
+\newblock \doi{10.1007/11523468_49}.
+
+\bibitem[Fulkerson and Gross(1965)]{FG1965}
+D.~R. Fulkerson and O.~A. Gross.
+\newblock Incidence matrices and interval graphs.
+\newblock \emph{Pacific Journal of Mathematics}, 15\penalty0 (3):\penalty0
+  835--855, 1965.
+\newblock \doi{10.2140/pjm.1965.15.835}.
+
+\bibitem[Gy{\'a}rf{\'a}s and Lehel(1988)]{GL1988}
+A.~Gy{\'a}rf{\'a}s and J.~Lehel.
+\newblock On-line and first fit colorings of graphs.
+\newblock \emph{Journal of Graph Theory}, 12\penalty0 (2):\penalty0 217--227,
+  1988.
+\newblock \doi{10.1002/jgt.3190120212}.
+
+\bibitem[Joret and Milans(2011)]{JM2011}
+Gwena{\"e}l Joret and Kevin~G. Milans.
+\newblock {First-Fit} is linear on posets excluding two long incomparable
+  chains.
+\newblock \emph{Order}, 28\penalty0 (3):\penalty0 455--464, 2011.
+\newblock \doi{10.1007/s11083-010-9184-y}.
+
+\bibitem[Kierstead(1988)]{Kie1988}
+H.~A. Kierstead.
+\newblock The linearity of first-fit coloring of interval graphs.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 1\penalty0 (4):\penalty0
+  526--530, 1988.
+\newblock \doi{10.1137/0401048}.
+
+\bibitem[Kierstead and Qin(1995)]{KQ1995}
+H.~A. Kierstead and Jun Qin.
+\newblock Coloring interval graphs with {First-Fit}.
+\newblock \emph{Discrete Mathematics}, 144\penalty0 (1--3):\penalty0 47--57,
+  1995.
+\newblock \doi{10.1016/0012-365X(94)00285-Q}.
+
+\bibitem[Kierstead and Trotter(1981)]{KT1981}
+H.~A. Kierstead and W.~T. Trotter.
+\newblock An extremal problem in recursive combinatorics.
+\newblock In \emph{Proceedings of the Twelfth Southeastern Conference on
+  Combinatorics, Graph Theory and Computing, Vol.~II}, volume~33 of
+  \emph{Congressus Numerantium}, pages 143--153, 1981.
+
+\bibitem[Kierstead et~al.(2016)Kierstead, Smith, and Trotter]{KST2016}
+H.~A. Kierstead, David~A. Smith, and W.~T. Trotter.
+\newblock First-fit coloring on interval graphs has performance ratio at least
+  5.
+\newblock \emph{European Journal of Combinatorics}, 51:\penalty0 236--254,
+  2016.
+\newblock \doi{10.1016/j.ejc.2015.05.015}.
+
+\bibitem[{kou1353}(2026)]{Kou2026}
+{kou1353}.
+\newblock Reciprocal neighbor charges in {First-Fit} coloring of interval
+  graphs.
+\newblock
+  \href{https://github.com/kou1353/first-fit-interval-bound/blob/main/first_fit_reciprocal_charges.pdf}{Manuscript}
+  and code, Zenodo, v1.0.0, November 2026.
+\newblock \doi{10.5281/zenodo.24582626}.
+
+\bibitem[Krekelberg and Liu(2026)]{KL2026}
+Bob Krekelberg and Alison Hsiang-Hsuan Liu.
+\newblock On the {FirstFit} algorithm for online unit-interval coloring.
+\newblock In \emph{Approximation and Online Algorithms ({WAOA} 2025)}, volume
+  16077 of \emph{Lecture Notes in Computer Science}, pages 157--171. Springer,
+  2026.
+\newblock \doi{10.1007/978-3-032-06706-7_11}.
+
+\bibitem[Narayanaswamy and Subhash~Babu(2008)]{NSB2008}
+N.~S. Narayanaswamy and R.~Subhash~Babu.
+\newblock A note on first-fit coloring of interval graphs.
+\newblock \emph{Order}, 25\penalty0 (1):\penalty0 49--53, 2008.
+\newblock \doi{10.1007/s11083-008-9076-6}.
+
+\bibitem[Pemmaraju et~al.(2004)Pemmaraju, Raman, and Varadarajan]{PRV2004}
+Sriram~V. Pemmaraju, Rajiv Raman, and Kasturi Varadarajan.
+\newblock Buffer minimization using max-coloring.
+\newblock In \emph{Proceedings of the Fifteenth Annual {ACM-SIAM} Symposium on
+  Discrete Algorithms ({SODA})}, pages 562--571, 2004.
+
+\bibitem[Pemmaraju et~al.(2011)Pemmaraju, Raman, and Varadarajan]{PRV2011}
+Sriram~V. Pemmaraju, Rajiv Raman, and Kasturi Varadarajan.
+\newblock Max-coloring and online coloring with bandwidths on interval graphs.
+\newblock \emph{ACM Transactions on Algorithms}, 7\penalty0 (3):\penalty0
+  35:1--35:21, 2011.
+\newblock \doi{10.1145/1978782.1978790}.
+
+\bibitem[{\'S}lusarek(1989)]{Slu1989}
+Maciej {\'S}lusarek.
+\newblock A coloring algorithm for interval graphs.
+\newblock In \emph{Mathematical Foundations of Computer Science ({MFCS} 1989)},
+  volume 379 of \emph{Lecture Notes in Computer Science}, pages 471--480.
+  Springer, 1989.
+\newblock \doi{10.1007/3-540-51486-4_93}.
+
+\bibitem[{\'S}lusarek(1993)]{Slu1993}
+Maciej {\'S}lusarek.
+\newblock A lower bound for the first-fit coloring of interval graphs.
+\newblock \emph{Zeszyty Naukowe Uniwersytetu Jagiello{\'n}skiego, Prace
+  Informatyczne}, 5:\penalty0 25--32, 1993.
+
+\bibitem[{The mathlib Community}(2020)]{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP)}, pages 367--381, 2020.
+\newblock \doi{10.1145/3372885.3373824}.
+
+\bibitem[Witsenhausen(1976)]{Wit1976}
+H.~S. Witsenhausen.
+\newblock On {Woodall's} interval problem.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 21\penalty0
+  (2):\penalty0 222--229, 1976.
+\newblock \doi{10.1016/0097-3165(76)90066-2}.
+
+\bibitem[Ye and Borodin(2012)]{YB2012}
+Yuli Ye and Allan Borodin.
+\newblock Elimination graphs.
+\newblock \emph{ACM Transactions on Algorithms}, 8\penalty0 (2):\penalty0
+  14:1--14:23, 2012.
+\newblock \doi{10.1145/2151171.2151177}.
+
+\end{thebibliography}

@@ -1,0 +1,65 @@
+\section{The run rule at \texorpdfstring{$q=1/2$}{q = 1/2}}\label{sec:overview}
+
+As a warm-up, we prove the weaker bound $m\le1+6(\omega-1)$ with rational charges.
+For a column~$e$ covered at $R_e$ heights, including height~$1$, it suffices to show
+$m-R_e\le5(R_e-1)$, since $R_e\le\omega$.
+In words, each covered height after the first must account for at most five uncovered heights on~average.
+
+\paragraph{A single count.}
+Narayanaswamy and Subhash Babu~\citep[proof of Theorem~2]{NSB2008} use a different retention rule.
+With their parameter set to~$4$, they continue above color~$m$ with empty coverage rows.
+Let $T\ge m$ be the last nonempty height. For a column surviving to~$T$, they bound the number of supported heights
+by $T/2$ and the number of quiet heights by three times the number of covered heights.
+This gives at least $T/8\ge m/8$ covered heights. Joret and Milans~\citep[Sec.~2]{JM2011}
+use a related test on suffixes for chain partitions of posets.
+
+We stop at height~$m$ and count supported and quiet heights together.
+Each column covered at height~$1$ starts with zero credit. We discard the rest.
+At later heights a covered column earns~$1$, a supported column keeps its credit and a quiet column
+pays a charge or leaves if it cannot pay. For a surviving column~$e$, let $\Phi_e$ be $5/2$ times
+its credit minus its neighbors' credits, using zero for a missing neighbor.
+We aim for a rise of at most $5/2$ at a covered height and a drop of at least $1/2$ elsewhere.
+Their ratio gives the desired factor of five.
+
+\input{fig_run}
+
+\paragraph{Why a uniform charge fails for these targets.}
+Suppose first that all quiet columns are charged equally, as in the note by kou1353~\citep[Table~2]{Kou2026}.
+Consider our potential at height~$4$ in \cref{fig:run}, before deletions.
+With a uniform charge~$t$, the proposed drop at the supported column~$u_3$ is $1-t$, since
+$u_2$ earns~$1$ and $u_4$ is charged~$t$.
+A drop of at least $1/2$ requires $t\le1/2$.
+At $u_5$ and both its neighbors the charge is~$t$, so the proposed drop at $u_5$ is
+$(5/2)t-2t=t/2$. A drop of at least $1/2$ now requires $t\ge1$, a contradiction.
+
+\paragraph{The run rule at $q=1/2$.}
+A quiet neighbor of a supported column lies at a run end, as $u_4$ does in \cref{fig:run}.
+We therefore keep the end charges small and increase the charge toward the middle.
+A quiet column with $a$ consecutive quiet columns to its left and $b$ to its right faces the charge
+\[
+  c(a,b)=(1-2^{-a-1})(1-2^{-b-1}).
+\]
+At height~$4$ in \cref{fig:run} the four charges, from left to right, are $15/32$, $21/32$, $21/32$ and $15/32$.
+The proposed drop at $u_3$ is now $1-15/32=17/32$.
+At $u_5$ it is $(5/2)(21/32)-15/32-21/32=33/64$.
+Both exceed $1/2$.
+
+\paragraph{Checking every position.}
+If $e$ is covered, $\Phi_e$ rises by at most $5/2$, since $e$ earns~$1$ and neither neighbor is quiet, so neither pays.
+If $e$ is supported, at least one neighbor earns~$1$, contributing $-1$ to the change in~$\Phi_e$.
+The other side costs at most $1/2$, since a quiet neighbor is then at a run end, where the charge is below~$1/2$.
+If $e$ is quiet, the proposed decrease is
+\[
+  \tfrac52 c(a,b)-c(a-1,b+1)-c(a+1,b-1)=\tfrac12+2^{-a-b-3}.
+\]
+Here a cost with an argument $-1$ is zero.
+These are proposed changes, computed before deletions. When a neighbor dies, its proposed credit is negative,
+while the credit on that side after deletion is nonnegative. So deletion can only lower $\Phi_e$ relative to the proposed value.
+
+\paragraph{Summing over heights.}
+Choose a surviving column~$e$ of largest final credit. Some column survives by \cref{lem:tall}.
+Its potential starts at zero and ends nonnegative, since neither final neighbor has more credit than~$e$.
+There are $R_e-1$ opportunities for an increase and $m-R_e$ required decreases.
+Summing gives $0\le(5/2)(R_e-1)-(m-R_e)/2$, which rearranges to $m-R_e\le5(R_e-1)$, as desired.
+The general rule in \cref{sec:rule} varies, through a parameter~$q$, both the charges and the coefficient of the column's
+own credit. Optimizing the resulting bound in \cref{sec:q} reduces the factor from $6$ to $3+2\sqrt2$.

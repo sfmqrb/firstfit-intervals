@@ -1,0 +1,33 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{The Grundy number.}
+First-Fit reproduces any Grundy coloring if we present vertices in nondecreasing color order,
+breaking ties arbitrarily. Indeed, when a vertex arrives, every smaller color is present at an earlier neighbor, and its own
+color is absent there~\citep{GL1988,KST2016}. It follows that $\chiFF(G)$ is the Grundy number
+of~$G$~\citep{CS1979}. Kierstead, Smith and Trotter call an interval graph with its interval
+representation and Grundy coloring a wall, after a notion of Gy\'arf\'as and Lehel~\citep{GL1988,KST2016}.
+
+To approximate the Grundy number of a nonempty interval graph, run First-Fit in any order.
+If it uses $k$ colors, then $\omega(G)\le k\le\chiFF(G)<(3+2\sqrt2)\,\omega(G)$ by \cref{thm:main}.
+This gives a polynomial-time $(3+2\sqrt2)$-approximation.
+Bonnet, Foucaud, Kim and Sikora asked for the complexity of computing the Grundy number
+of interval graphs exactly~\citep{BFKS2018}.
+
+\paragraph{Pathwidth.}
+For every graph~$G$ of pathwidth~$p$, Dujmovi\'c, Joret and Wood~\citep[Theorem~3.4]{DJW2012}
+construct an interval graph~$H$ with $\omega(H)\le p+1$ and $\chiFF(G)\le\chiFF(H)$.
+Belmonte et al.~\citep[Theorem~4.3]{BKLMO2022} give an exact algorithm for the Grundy number
+that is fixed-parameter tractable in~$p$.
+
+\paragraph{The gap for First-Fit.}
+For each $\omega\ge1$, the optimal worst-case bound for deterministic online coloring of interval graphs
+of clique number~$\omega$ is $3\omega-2$ colors~\citep{KT1981,CS1988,Slu1989}.
+Bosek et al.~\citep[Theorem~4.1]{BFKKMM2012} describe the optimal algorithm.
+For First-Fit, the lower bound of Kierstead, Smith and Trotter~\citep{KST2016} and \cref{thm:main}
+give $5\le R\le3+2\sqrt2$. Trotter conjectures that $R=5$~\citep[Problem~4]{BFKKMM2012}.
+
+Every status row with a~\stC\ occurs at height~$2$ of a Grundy coloring (\cref{sec:rule}).
+Restricting the certificate tests to rows that actually occur therefore leaves
+the lower bound in \cref{thm:limit,prop:variants} unchanged.
+One possible route to a better bound is thus to use information about which rows can occur
+at consecutive heights. Another is to use a potential outside the class studied here.

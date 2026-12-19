@@ -1,0 +1,142 @@
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.1}}\label{sec:proof}
+
+We separate the use of the interval representation from the choice of charges.
+We sum the certificate inequalities at a survivor of maximum final credit (\cref{thm:cert-bound}).
+We then need only check the run rule on a single row at a time (\cref{lem:runcert}).
+
+\begin{theorem}[every certificate proves a bound]\label{thm:cert-bound}
+Let $(\lambda,\theta,\nu,\mu)$ be a per-height certificate for a status-based credit rule, with $\nu\ge2\mu$, and let
+$G$ be an interval graph with at least one vertex. Every Grundy coloring of~$G$ uses at most
+$1+(\lambda/\theta)\bigl(\omega(G)-1\bigr)$ colors.
+\end{theorem}
+
+The hypothesis $\nu\ge2\mu$ holds for every per-height certificate, by \cref{thm:limit}. We keep
+it so that the proof of \cref{thm:main} does not depend on \cref{sec:limits}.
+
+\begin{lemma}[a tall column {\citep{PRV2011,NSB2008}}]\label{lem:tall}
+Let $\sigma$ be a Grundy coloring of~$G$ with $m$ colors, and run the procedure of \cref{con:run} with a status-based
+credit rule on its coverage matrix. For $1\le i\le m$, every vertex~$v$ with $\sigma(v)\ge i$ has a column of~$C_i$
+in~$I_v$. In particular $C_m\neq\emptyset$.
+\end{lemma}
+
+\begin{lemma}[the certificate of the run rule]\label{lem:runcert}
+Let $q\in(0,1)$. The quadruple $(\lambda,\theta,\nu,\mu)=(1+1/q,\,1-q,\,q+1/q,\,1)$ is a per-height certificate for
+the run rule with parameter~$q$, and its ratio is $K(q)=(1+1/q)/(1-q)$. Moreover, \eqref{eq:cert} holds for these
+numbers on every status row, including rows without a~\stC.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:main} from \cref{thm:cert-bound,lem:runcert}]
+Take $q=\sqrt2-1$. By \cref{lem:runcert}, the run rule with parameter~$q$ has the per-height certificate
+$(1+1/q,\,1-q,\,q+1/q,\,1)$, and $\nu=q+1/q=2\sqrt2\ge2=2\mu$. By \cref{thm:cert-bound}, every Grundy coloring of~$G$
+uses at most $1+K(q)\bigl(\omega(G)-1\bigr)$ colors, where $K(q)=(1+1/q)/(1-q)=(2+\sqrt2)/(2-\sqrt2)=3+2\sqrt2$. The
+statement about First-Fit follows, because every coloring produced by First-Fit is a Grundy coloring.
+\end{proof}
+
+\subsection{One height}\label{sec:height}
+
+The certificate uses the neighbors before deletion, whereas the potential uses the neighbors that remain.
+For $e\in C_h$ define the potential
+\begin{equation}\label{eq:potential}
+  \Phi_e(h)=\nu\,\kappa_e(h)-\mu\bigl(\kappa_{e^-_h}(h)+\kappa_{e^+_h}(h)\bigr).
+\end{equation}
+
+\begin{lemma}[one height]\label{lem:height}
+Run the procedure of \cref{con:run} with a status-based credit rule~$r$ on a $0/1$ matrix, and let $\lambda$, $\theta$
+and~$\nu$ be real numbers and $\mu\ge0$. Let $h\ge2$, let $e\in C_h$, let $X$ be the status row of~$C_{h-1}$ at
+height~$h$, and let $k$ be the position of~$e$ in~$X$. If \eqref{eq:cert} holds for $X$ and~$k$, then
+\[
+  \Phi_e(h)-\Phi_e(h-1)\le\lambda\,\iv{e\text{ is covered at height }h}-\theta.
+\]
+\end{lemma}
+
+\begin{proof}
+Temporarily assign each old column its proposed new credit, even if negative. A neighbor that stays
+remains the nearest on its side, since the sets are nested. A missing neighbor stays missing.
+If a neighbor dies, its proposed credit was negative by \cref{lem:credits}. Its replacement has
+nonnegative credit, with zero for a missing replacement. Thus the actual credit on each side is
+at least the proposed one, even after several simultaneous deaths.
+
+Since $e$ stays and $\mu\ge0$,
+\begin{equation}\label{eq:change}
+  \Phi_e(h)-\Phi_e(h-1)\le\nu\,r(X,k)-\mu\bigl(r(X,k-1)+r(X,k+1)\bigr).
+\end{equation}
+Now apply~\eqref{eq:cert} at~$k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cert-bound}]
+Run \cref{con:run} on the coverage matrix. At each height $2\le h\le m$, an interval of color~$h$
+contains a column of $C_{h-1}$ by \cref{lem:tall}. Thus the status row of $C_{h-1}$ at height~$h$ contains a~\stC,
+and the certificate applies.
+
+Choose $e$ of largest credit in $C_m$, which is nonempty by \cref{lem:tall}. It belongs to every $C_h$
+for $1\le h\le m$, since the sets are nested. Let $R_e$ count its covered heights, including height~$1$.
+All initial credits are zero and each final neighbor has credit at most $\kappa_e(m)$.
+By \cref{lem:credits,lem:height},
+\[
+  0\le(\nu-2\mu)\kappa_e(m)\le\Phi_e(m)-\Phi_e(1)
+    \le\lambda(R_e-1)-\theta(m-1).
+\]
+Choosing one interval of each covering color gives a clique at $e$, so $R_e\le\omega(G)$.
+Rearranging yields $m\le1+(\lambda/\theta)\bigl(\omega(G)-1\bigr)$.
+\end{proof}
+
+\subsection{A surviving column}\label{sec:tall}
+
+\begin{proof}[Proof of \cref{lem:tall}]
+We use the argument of Pemmaraju, Raman and Varadarajan~\citep[Lemma~4.2]{PRV2011},
+including $\sigma(v)=i$ as in the statement of~\citep[Lemma~1]{NSB2008}.
+Induct on~$i$. For $\sigma(v)\ge i$, take $w=v$ if $\sigma(v)=i$ and otherwise take a neighbor $w$ of
+color~$i$. In either case $I_v$ and $I_w$ meet. At $i=1$, a common column exists by~(P), and it belongs to~$C_1$ since $w$ has color~$1$.
+
+For $i\ge2$, both intervals meet $C_{i-1}$ by induction. Choose $u\in I_v\cap C_{i-1}$ and
+$z\in I_w\cap C_{i-1}$ minimizing the number of intervening columns of~$C_{i-1}$.
+Any intervening column would be in $I_v\cup I_w$, which is an interval because $I_v$ and $I_w$ meet, and would give a closer pair.
+Thus $u=z$ or they are neighbors. As $z$ is covered at height~$i$, $u$ is covered or supported and stays.
+Taking $i=m$ and a vertex of color~$m$ gives the last claim.
+\end{proof}
+
+\subsection{The run-rule certificate}\label{sec:runcert}
+
+The two factors in~\eqref{eq:cost} make the cost vanish one step beyond either end of a quiet run.
+To see why we use powers of~$q$, expand the product. Along the run, $a+b$ is fixed, so only the terms
+in $q^{a+1}$ and $q^{b+1}$ vary with the position. A step to a neighbor changes each exponent by one.
+Choosing $\nu=q+1/q$ and $\mu=1$ cancels both varying terms in~\eqref{eq:cert}, since
+$(q+1/q)q^{j+1}=q^j+q^{j+2}$ for $j\ge0$. This gives the identity
+\begin{equation}\label{eq:identity}
+  \Bigl(q+\frac1q\Bigr)c(a,b)-c(a-1,b+1)-c(a+1,b-1)=(1-q)\bigl(1+q^{a+b+2}\bigr)\qquad(a,b\ge0).
+\end{equation}
+Indeed, put $x=q^{a+1}$ and $y=q^{b+1}$. After factoring out $q/(1-q)$, the left side is
+\[
+  (q+1/q)(1-x)(1-y)-(1-x/q)(1-qy)-(1-qx)(1-y/q)
+  =(q+1/q-2)(1+xy),
+\]
+and $q+1/q-2=(1-q)^2/q$.
+
+\begin{proof}[Proof of \cref{lem:runcert}]
+The parameter signs and ratio follow from $0<q<1$. Write $r_i=r(X,i)$, with $r_0=r_{n+1}=0$.
+We bound $\nu r_k-r_{k-1}-r_{k+1}$ for $\nu=q+1/q$, including rows without a~\stC.
+
+\emph{Covered.} Here $r_k=1$ and neither neighbor is quiet, so the expression is at most
+$\nu=\lambda-\theta$.
+
+\emph{Supported.} Here $r_k=0$ and a covered neighbor gains~$1$. On the other side the rate is
+zero if the neighbor is missing, nonnegative if covered or supported, and $-q(1-q^{a'+1})>-q$
+if quiet, since it is then at the end of a run of length $a'+1$. The expression is less than $-1+q=-\theta$.
+
+\emph{Quiet.} At position $(a,b)$ the neighboring rates are $-c(a-1,b+1)$ and $-c(a+1,b-1)$.
+At a run boundary the corresponding neighbor is supported or missing, and the formula gives zero.
+By~\eqref{eq:identity} the expression is $-(1-q)(1+q^{a+b+2})<-\theta$.
+\end{proof}
+
+\subsection{The parameter \texorpdfstring{$q$}{q}}\label{sec:q}
+
+For a general $q\in(0,1)$, the certificate of \cref{lem:runcert} has $\nu=q+1/q\ge2=2\mu$, since
+$q+1/q-2=(1-q)^2/q$. \Cref{thm:cert-bound} then gives $m\le1+K(q)\bigl(\omega(G)-1\bigr)$ for every Grundy coloring
+with $m$ colors of an interval graph~$G$ with at least one vertex, where
+\begin{equation}\label{eq:K}
+  K(q)=\frac{1+1/q}{1-q}=\frac{1+q}{q(1-q)}\qquad\text{and}\qquad
+  K(q)-(3+2\sqrt2)=\frac{(3+2\sqrt2)\bigl(q-(\sqrt2-1)\bigr)^2}{q(1-q)}.
+\end{equation}
+The second identity follows by clearing the denominator, since $(3+2\sqrt2)(\sqrt2-1)=1+\sqrt2$ and
+$(3+2\sqrt2)(\sqrt2-1)^2=1$, and it shows that $q=\sqrt2-1$ is the best choice. At $q=1/2$ all costs and credits
+are rational, $K(1/2)=6$, and the bound reads $m\le1+6\bigl(\omega(G)-1\bigr)$, as in \cref{sec:overview}.
